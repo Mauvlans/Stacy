@@ -1,0 +1,27 @@
+# Stacy starter settings.
+# Your AI service and model are NOT set here. Pick them after install:
+#   hermes -p stacy model
+# Updates keep your copy of this file, so your own changes are safe.
+
+memory:
+  memory_enabled: true
+  user_profile_enabled: true
+
+skills:
+  # Offer to save a skill after longer tasks.
+  creation_nudge_interval: 15
+
+approvals:
+  # "smart": a reviewer model waves through routine commands and asks you about risky ones.
+  mode: smart
+  smart_policy: >-
+    Always ESCALATE commands that delete or overwrite files outside the current project folder,
+    change system or security settings, install or uninstall software, or send, post or publish anything.
+  # Blocked even if approved. Edit or remove if you know what you're doing.
+  deny:
+    - "git push --force*"
+    - "git push -f*"
+    - "mkfs*"
+    - "diskpart*"
+    - "Format-Volume*"
+    - "Clear-Disk*"

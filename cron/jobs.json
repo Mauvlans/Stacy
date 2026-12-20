@@ -1,0 +1,92 @@
+{
+  "jobs": [
+    {
+      "id": "stacy-morning-brief",
+      "name": "morning-brief",
+      "prompt": "Morning brief for the user. Use what memory says about them (name, location/time zone, work, priorities). Include: today's weather for their location; their calendar and important unread email ONLY if those tools are connected; any reminders or deadlines they've mentioned; one useful suggestion for the day. Keep it under 12 lines, plain language. If memory lacks their location or the tools aren't connected, say what's missing in one line and how to add it, instead of guessing.",
+      "skills": [],
+      "skill": null,
+      "model": null,
+      "provider": null,
+      "base_url": null,
+      "script": null,
+      "no_agent": false,
+      "monitor_script": null,
+      "monitor_url": null,
+      "monitor_state": null,
+      "context_from": null,
+      "schedule": {
+        "kind": "cron",
+        "expr": "0 7 * * 1-5",
+        "display": "0 7 * * 1-5"
+      },
+      "schedule_display": "0 7 * * 1-5",
+      "repeat": {
+        "times": null,
+        "completed": 0
+      },
+      "enabled": false,
+      "state": "paused",
+      "paused_at": null,
+      "paused_reason": "Shipped paused: resume when ready",
+      "created_at": null,
+      "next_run_at": null,
+      "last_run_at": null,
+      "last_status": null,
+      "last_error": null,
+      "last_delivery_error": null,
+      "last_delivery_unverified": null,
+      "last_failure": null,
+      "failure_streak": 0,
+      "deliver": "origin",
+      "origin": null,
+      "enabled_toolsets": null,
+      "workdir": null
+    },
+    {
+      "id": "stacy-weekly-review",
+      "name": "weekly-review",
+      "prompt": "Friday weekly review for the user. Use the weekly-review-planning skill with what you know from memory and this week's conversations: what got done, what's stuck, what's coming next week, and up to three suggested priorities. Keep it short. Never invent tasks or meetings; say when you have too little to go on.",
+      "skills": [
+        "weekly-review-planning"
+      ],
+      "skill": "weekly-review-planning",
+      "model": null,
+      "provider": null,
+      "base_url": null,
+      "script": null,
+      "no_agent": false,
+      "monitor_script": null,
+      "monitor_url": null,
+      "monitor_state": null,
+      "context_from": null,
+      "schedule": {
+        "kind": "cron",
+        "expr": "0 16 * * 5",
+        "display": "0 16 * * 5"
+      },
+      "schedule_display": "0 16 * * 5",
+      "repeat": {
+        "times": null,
+        "completed": 0
+      },
+      "enabled": false,
+      "state": "paused",
+      "paused_at": null,
+      "paused_reason": "Shipped paused: resume when ready",
+      "created_at": null,
+      "next_run_at": null,
+      "last_run_at": null,
+      "last_status": null,
+      "last_error": null,
+      "last_delivery_error": null,
+      "last_delivery_unverified": null,
+      "last_failure": null,
+      "failure_streak": 0,
+      "deliver": "origin",
+      "origin": null,
+      "enabled_toolsets": null,
+      "workdir": null
+    }
+  ]
+}

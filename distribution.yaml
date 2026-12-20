@@ -1,0 +1,7 @@
+name: stacy
+version: 0.1.0
+description: "A ready-to-use personal AI agent: direct, careful, and it learns as you use it."
+author: "Adam Nichols (Mauvtek)"
+license: "MIT"
+# No API keys required: pick your AI service with `hermes -p stacy model` after install.
+env_requires: []
