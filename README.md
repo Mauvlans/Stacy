@@ -51,14 +51,26 @@ curl -fsSL https://hermes-agent.nousresearch.com/install.sh | bash
 
 ## 2. Choose an AI service
 
-Hermes is the agent; it needs an AI model to think with. **The model is the biggest factor in how useful your agent is.** Free models are fine for a taste but noticeably weaker at multi-step work.
+Hermes is the agent; it needs an AI model to think with. **The model is the biggest factor in how useful your agent is.** Start free, then move to a paid plan once you know you'll keep using it. You'll connect it in step 3.
 
-**Easiest: Nous Portal** (made by the same people as Hermes). One sign-in, no API keys.
-- **Free plan:** a few free models plus free web search. Good for trying it out.
-- **Plus (about $20/month):** 300+ top models (Claude, GPT, Gemini and more), plus image, voice and browser tools, and an always-on cloud agent.
-- Set up with: `hermes setup --portal`
+### Free test drives
 
-**Already pay for ChatGPT Plus ($20/month)?** Use it. Run `hermes model` and pick **ChatGPT or Codex Subscription**. Heavy use can hit ChatGPT's usage limits.
+**NVIDIA (the most capable free option):**
+1. Sign in at [build.nvidia.com](https://build.nvidia.com/), open **API Keys** ([direct link](https://build.nvidia.com/settings/api-keys)) and generate a key. It starts with `nvapi-`.
+2. Keep the key handy for step 3. Never paste it into a chat or a shared document.
+
+Know this up front:
+- **No personal or private information.** NVIDIA's free tier is a trial service: its terms forbid sending personal data, confidential information, health or payment details, and production use. A personal agent remembers your name, location and email, so use NVIDIA to try Hermes out, not as your everyday agent.
+- **Rate limit:** about 40 requests a minute. Hermes makes several requests per task, so heavy use will hit the limit. That's fine for trying it out, not for all-day work.
+- **Model availability varies by account.** NVIDIA lists more models than every account can use. Step 3 includes a quick test, plus a fallback model if the first one fails.
+
+**Nous Portal Free** (made by the same people as Hermes): one sign-in, no API key, a few free models plus free web search. A smaller selection, but without NVIDIA's personal-data restriction.
+
+### Paid (about $20/month): where it gets useful
+
+**Nous Portal Plus (about $20/month):** 300+ top models (Claude, GPT, Gemini and more), plus image, voice and browser tools, and an always-on cloud agent. The easiest choice for most people.
+
+**Already pay for ChatGPT Plus ($20/month)?** Use it: pick **ChatGPT or Codex Subscription** in step 3. Heavy use can hit ChatGPT's usage limits.
 
 **Want it free and private, with a good graphics card (16 GB+)?** Run a local model with [Ollama](https://ollama.com/). It's noticeably weaker at agent work. See [Local Models](https://hermesagent.com/docs/user-guide/local-models).
 
@@ -79,13 +91,28 @@ Open a terminal (PowerShell on Windows, Terminal on Mac) and run:
 hermes profile install github.com/Mauvlans/Stacy --alias
 ```
 
-It shows what it's about to install and asks you to confirm. Then connect your AI service to Stacy:
+It shows what it's about to install and asks you to confirm.
+
+**Connect your AI service:**
 
 ```bash
 hermes -p stacy model
 ```
 
-This needs Git. If the install says Git is missing, get it from [git-scm.com](https://git-scm.com/downloads) and try again.
+Pick your service from the list:
+- **NVIDIA:** choose **NVIDIA NIM**, paste your `nvapi-` key when asked, then pick `nvidia/nemotron-3.5-super-vl-120b-a12b`.
+- **Nous Portal:** choose **Nous Portal** and sign in in the browser window that opens.
+- **ChatGPT Plus:** choose **ChatGPT or Codex Subscription** and sign in.
+
+**Test it:**
+
+```bash
+hermes -p stacy -z "Reply only: OK"
+```
+
+If it prints `OK`, you're connected. If it fails on NVIDIA, run `hermes -p stacy model` again and pick `nvidia/nemotron-3.5-lightning-30b-a3b` (Nemotron 3.5 Lightning) instead.
+
+On Mac and Linux, the install needs Git. If it says Git is missing, get it from [git-scm.com](https://git-scm.com/downloads) and try again. The Windows installer includes Git.
 
 **Prefer the desktop app and no terminal?** Download `stacy.tar.gz` from this repo's [Releases](https://github.com/Mauvlans/Stacy/releases) page. In Hermes Desktop, click the import button next to **+** in the left sidebar and pick the file. Updates then mean downloading a newer file.
 
